@@ -41,7 +41,7 @@ class CustomToolSearchRetrieval(AbsTaskRetrieval):
         from pathlib import Path
         from datasets import Dataset
 
-        data_dir = Path(__file__).parent.parent.parent.parent.parent / "custom_tool_search_data"
+        data_dir = Path("/traindata/datasets/tool_retrieval/retrieval_model_eval/20260112/mteb_dataset")
 
         if not data_dir.exists():
             raise FileNotFoundError(

@@ -6,6 +6,7 @@ Convert custom MCP tools dataset (YAML corpus + CSV queries) to MTEB format
 import yaml
 import pandas as pd
 import json
+import fire
 from pathlib import Path
 from collections import defaultdict
 
@@ -146,40 +147,40 @@ def save_jsonl(data, output_path):
             f.write(json.dumps(item) + '\n')
     print(f"Saved {len(data)} items to {output_path}")
 
-def main():
-    # Paths
-    corpus_yaml = Path.home() / "Downloads" / "mcp_tools.yaml"
-    queries_csv = Path.home() / "repos/github.com/ppl-ai/ai_training/ai_training/pipeline/classifiers/runs/tool_search_tool_sample_eval_data_20260109/02_output.csv"
+def main(
+    corpus_yaml: str = "/traindata/datasets/tool_retrieval/retrieval_model_eval/20260112/mcp_tools.yaml",
+    queries_csv: str = "/traindata/datasets/tool_retrieval/retrieval_model_eval/20260112/sampled_mcp_calls.csv",
+    output_dir: str = "/traindata/datasets/tool_retrieval/retrieval_model_eval/20260112/mteb_dataset/"
+):
 
-    output_dir = Path("./custom_tool_search_data")
-    output_dir.mkdir(exist_ok=True)
-
+    output_dir_path = Path(output_dir)
+    output_dir_path.mkdir(exist_ok=True)
     print("=== Converting Custom Dataset to MTEB Format ===\n")
 
     # Load corpus
     print("Loading corpus...")
-    corpus, tool_name_to_id = load_yaml_corpus(corpus_yaml)
+    corpus, tool_name_to_id = load_yaml_corpus(Path(corpus_yaml))
 
     # Load queries and create qrels
     print("\nLoading queries and creating qrels...")
-    queries, qrels = load_csv_queries(queries_csv, tool_name_to_id)
+    queries, qrels = load_csv_queries(Path(queries_csv), tool_name_to_id)
 
     # Save outputs
     print("\nSaving outputs...")
-    save_jsonl(corpus, output_dir / "corpus.jsonl")
-    save_jsonl(queries, output_dir / "queries.jsonl")
-    save_jsonl(qrels, output_dir / "qrels.jsonl")
+    save_jsonl(corpus, output_dir_path / "corpus.jsonl")
+    save_jsonl(queries, output_dir_path / "queries.jsonl")
+    save_jsonl(qrels, output_dir_path / "qrels.jsonl")
 
     # Print summary statistics
     print("\n=== Summary ===")
     print(f"Corpus size: {len(corpus)} tools")
     print(f"Queries: {len(queries)}")
     print(f"Qrels: {len(qrels)}")
-    print(f"Output directory: {output_dir.absolute()}")
+    print(f"Output directory: {output_dir_path.absolute()}")
 
     # Coverage statistics
     used_corpus_ids = set(qrel['corpus-id'] for qrel in qrels)
     print(f"\nCorpus coverage: {len(used_corpus_ids)}/{len(corpus)} tools have queries ({len(used_corpus_ids)/len(corpus)*100:.1f}%)")
 
 if __name__ == "__main__":
-    main()
+    fire.Fire(main)
