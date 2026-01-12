@@ -75,6 +75,8 @@ from .public_health_qa_retrieval import PublicHealthQARetrieval
 from .ru_sci_bench_retrieval import RuSciBenchCiteRetrieval, RuSciBenchCociteRetrieval
 from .statcan_dialogue_dataset_retrieval import StatcanDialogueDatasetRetrieval
 from .vdr_multilingual_retrieval import VDRMultilingualRetrieval
+from .tool_search_retrieval import ToolSearchRetrieval
+from .custom_tool_search_retrieval import CustomToolSearchRetrieval
 from .vidore2_bench_retrieval import (
     Vidore2BioMedicalLecturesRetrieval,
     Vidore2EconomicsReportsRetrieval,
@@ -169,6 +171,8 @@ __all__ = [
     "RuSciBenchCociteRetrieval",
     "StatcanDialogueDatasetRetrieval",
     "VDRMultilingualRetrieval",
+    "ToolSearchRetrieval",
+    "CustomToolSearchRetrieval",
     "Vidore2BioMedicalLecturesRetrieval",
     "Vidore2ESGReportsHLRetrieval",
     "Vidore2ESGReportsRetrieval",
